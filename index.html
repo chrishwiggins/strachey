@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strachey Love Letter Generator (1952)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Georgia, serif;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: #f5f5f0;
+      color: #333;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .context {
+      background: #fff;
+      padding: 1rem;
+      border-left: 3px solid #999;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .context strong {
+      color: #333;
+    }
+    button {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      background: #2563eb;
+      color: white;
+      margin-bottom: 1.5rem;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .letter {
+      background: #fffef5;
+      padding: 2rem;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      min-height: 200px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ddd;
+      font-size: 0.85rem;
+      color: #666;
+    }
+    footer a {
+      color: #2563eb;
+    }
+    .sources {
+      margin-top: 1rem;
+    }
+    .sources li {
+      margin-bottom: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Strachey Love Letter Generator</h1>
+  <p class="subtitle">Manchester Mark 1, 1952</p>
+
+  <div class="context">
+    <strong>Christopher Strachey</strong> wrote this program in 1952 on the
+    Manchester Mark 1 - the same computer Alan Turing worked on. It is one of
+    the first examples of computer-generated literature, predating chatbots
+    like ELIZA by 14 years.
+    <br><br>
+    The word lists came from <strong>Roget's Thesaurus</strong>. The computer
+    simply picks words at random and slots them into templates. There is no
+    understanding, no meaning - just combinatorics.
+    <br><br>
+    <strong>View the source code</strong> to see exactly how it works.
+  </div>
+
+  <button onclick="generate()">Generate Letter</button>
+
+  <div id="letter" class="letter">Click "Generate Letter" to begin...</div>
+
+  <footer>
+    <p>
+      <a href="https://github.com/chrishwiggins/strachey">View Source</a>
+      | Built for teaching
+    </p>
+    <p class="sources">
+      Sources:
+      <ul>
+        <li><a href="https://www.gingerbeardman.com/loveletter/">Matt Sephton's reconstruction</a></li>
+        <li><a href="https://rhizome.org/editorial/2009/jan/07/loveletters-1952-christopher-strachey/">Rhizome: Loveletters (1952)</a></li>
+        <li><a href="https://daily.jstor.org/the-love-letter-generator-that-foretold-chatgpt/">JSTOR Daily</a></li>
+      </ul>
+    </p>
+  </footer>
+
+  <script src="strachey.js"></script>
+  <script>
+    function generate() {
+      document.getElementById('letter').textContent = generateLetter();
+    }
+    // Generate one on page load
+    generate();
+  </script>
+</body>
+</html>
